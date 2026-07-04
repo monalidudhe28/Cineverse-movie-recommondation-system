@@ -1,0 +1,26 @@
+const express = require("express");
+const router = express.Router();
+const Movie = require("../models/Movie");
+
+// Get All Movies
+router.get("/", async (req, res) => {
+  try {
+    const movies = await Movie.find();
+    res.json(movies);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
+// Add Movie
+router.post("/", async (req, res) => {
+  try {
+    const movie = new Movie(req.body);
+    const savedMovie = await movie.save();
+    res.status(201).json(savedMovie);
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
+});
+
+module.exports = router;
